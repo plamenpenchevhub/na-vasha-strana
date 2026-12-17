@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Колко ми гълта токът</title>
+<meta name="description" content="Изберете уредите, които имате, и вижте колко струва всеки на месец и как да платите по-малко за ток."><meta property="og:title" content="Колко ми гълта токът?"><meta property="og:description" content="Изберете уредите, които имате, и вижте колко струва всеки на месец и как да платите по-малко за ток."><meta property="og:locale" content="bg_BG">
+<meta name="theme-color" content="#d63a1e"><link rel="icon" href="../polaga/icon.png">
+<style>
+@font-face{font-family:"Sofia Sans";src:url(../polaga/fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(../polaga/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../polaga/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../polaga/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d08);--ink:light-dark(#2a1408,#fdf0ea);--soft:light-dark(#6e4b3c,#d8b7a8);--pale:light-dark(#fff1ea,#2e1710);--card:light-dark(#fff,#3a1d13);--line:light-dark(#f1c6b4,#6a3a2a);--hot:light-dark(#d63a1e,#ff7a5c);--link:light-dark(#b42a10,#ffa58e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{font-size:112.5%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Sofia Sans",Arial,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}h1,h2,h3,p,ul,ol{margin:0}svg{display:block}a{color:var(--link)}
+h1,h2,strong,.cost,.num{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Arial,sans-serif;font-weight:800}h2{font-size:2.3rem;line-height:1.02}.s{font-size:.84rem;color:var(--soft)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{min-height:46px;padding:.4rem 1rem;border-radius:10px;border:2px solid #fff;background:none;color:#fff;font-weight:700}
+select,input:not([type=checkbox],[type=range]){width:100%;min-height:48px;padding:.4rem .7rem;border:2px solid var(--line);border-radius:9px;background:var(--card);font-weight:600}
+:focus-visible{outline:4px solid #ffc933;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav style="background:#2a1408;padding:.35rem max(5vw,16px)"><a href="../" style="color:#fff;display:inline-flex;align-items:center;min-height:44px;font-weight:700">Към „На ваша страна“</a></nav>
+
+<style>
+header{background:#d63a1e;color:#fff;overflow:hidden}header .in{display:grid;gap:26px 56px;align-items:center;padding-block:40px 48px}
+h1{font-size:clamp(3.2rem,10vw,5.8rem);line-height:.88;font-weight:900;text-wrap:balance}header p{font-size:1.15rem;margin:1rem 0 1.3rem;max-width:26em}.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.box{position:relative;background:#f4ece4;color:#2a1408;border-radius:22px;padding:22px 22px 26px;box-shadow:0 12px 0 #8e220e;max-width:480px;width:100%;justify-self:center}
+.box .pl{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;letter-spacing:0;color:#6e4b3c}.box .scr{position:absolute;width:12px;height:12px;border-radius:50%;background:#c9b8aa}
+#meter{display:flex;justify-content:center;gap:5px;margin:14px 0 6px;padding:12px;background:#1b0e08;border-radius:10px}#meter span{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;font-size:clamp(3rem,9vw,4.6rem);line-height:1.05;width:1.05ch;text-align:center;background:linear-gradient(#000,#2b2b2b 45%,#000);color:#fff;border-radius:4px}#meter .ct{background:linear-gradient(#7b0c00,#c41d0a 45%,#7b0c00)}#meter .ct:first-of-type{margin-left:8px}
+.box .u{display:flex;justify-content:space-between;gap:1rem;font-weight:700}.box .u b{font-size:1.25rem}.disc{height:10px;border-radius:5px;margin-top:12px;background:repeating-linear-gradient(90deg,#2a1408 0 6px,#c9b8aa 6px 40px);animation:spin 3s linear infinite}@keyframes spin{to{background-position:68px 0}}
+.plug{width:150px;margin:-8px 0 0 -30px}
+@media(min-width:860px){header .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<header class="band"><div class="in"><div><h1>Колко ми гълта токът?</h1><p>Изберете уредите си и вижте колко струва всеки на месец и какво ще ви спести най-много.</p><div class="row"><button type="button" class="btn" id="ex">Покажи пример</button><button type="button" class="btn" id="clr">Започни на чисто</button></div><p class="note" id="note" style="font-size:.9rem;margin-top:.8rem">Показан е измислен пример: двама-трима души в апартамент с климатик. Сменете го с вашите уреди.</p></div>
+<div class="box" id="meterbox"><i class="scr" style="left:12px;top:12px"></i><i class="scr" style="right:12px;top:12px"></i><div class="pl"><span>Вашият ток</span><span>€ / месец</span></div><div id="meter" role="img"></div><div class="u"><span id="kwh"></span><b>на месец</b></div><div class="disc"></div></div></div></header>
+
+<style>
+main{padding-block:40px 56px}main>.in{display:grid;gap:36px 48px}@media(min-width:980px){main>.in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+#apps h3{font-size:1.15rem;margin:1.5rem 0 .6rem}.grid{display:grid;align-items:start;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.app{background:var(--pale);border:2px solid #0000;border-radius:14px}.app.on{background:var(--card);border-color:var(--hot);grid-column:span 1}
+.tg{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:.7rem;align-items:center;width:100%;min-height:68px;padding:.6rem .8rem;border:0;background:none;text-align:left;font-weight:700;line-height:1.25}
+.tg svg{width:44px;height:44px;padding:9px;border-radius:10px;background:var(--card);color:var(--soft)}.on .tg svg{background:var(--hot);color:#fff}.cost{font-size:1.4rem;color:var(--hot)}.app:not(.on) .cost{display:none}
+.set{display:grid;gap:.7rem;padding:0 .8rem .9rem}.f{display:grid;gap:.25rem;font-size:.9rem;font-weight:600}.rng{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem;align-items:center}.rng input{height:40px;accent-color:var(--hot)}.rng output{font-weight:700;min-width:7.5em;text-align:right}.chk{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:600;font-size:.92rem}.chk input{width:24px;height:24px;accent-color:var(--hot)}
+aside{align-self:start;display:grid;gap:22px}@media(min-width:980px){aside{position:sticky;top:16px}}
+.panel{background:var(--pale);border-radius:16px;padding:1.3rem clamp(16px,3vw,24px)}.panel h2{font-size:1.8rem;margin-bottom:.8rem}
+.bars{list-style:none;padding:0;display:grid;gap:.55rem}.bars li{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 4.2rem;gap:.6rem;align-items:center;font-size:.92rem;line-height:1.2}.bar{height:16px;background:var(--card);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hot);border-radius:4px}.bars b{text-align:right}
+#save{list-style:none;padding:0;display:grid;gap:.9rem}#save li{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.7rem;align-items:start}#save .n{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#ffc933;color:#2a1408;font-weight:800}#save p{font-size:.9rem;color:var(--soft);margin-top:.15rem}#save strong{font-size:1.7rem;color:var(--hot);line-height:1}#stot{font-weight:700;margin:-.3rem 0 .9rem}
+.top{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-bottom:.4rem}.top label{display:grid;gap:.25rem;font-weight:700}
+</style>
+<main class="band"><div class="in"><div>
+<div class="top"><label for="co">Кое дружество ви доставя тока?<select id="co"></select></label></div>
+<h2 style="margin-top:1.4rem">Какви уреди имате?</h2><p class="s" style="margin-top:.3rem">Докоснете уред, за да го добавите или махнете. После нагласете колко го ползвате.</p>
+<div id="apps"></div></div>
+<aside><section class="panel"><h2>Къде отиват парите</h2><ul class="bars" id="bars"></ul></section>
+<section class="panel" style="background:var(--card);border:2px solid var(--line)"><h2>Най-голямото спестяване</h2><p id="stot"></p><ol id="save"></ol></section>
+<section class="panel"><h2>Сравнете със сметката</h2><label for="bill" style="font-weight:700">Последната ви сметка за месец, €<input id="bill" inputmode="decimal" placeholder="например 95" style="margin-top:.3rem"></label><p id="bmsg" role="status" style="margin-top:.7rem"></p></section></aside>
+</div></main>
+<a href="#bars" id="mini" class="mini"></a>
+
+<style>
+#cmp{background:#2a1408;color:#fff;padding-block:48px 56px}#cmp .in{display:grid;gap:26px 56px}@media(min-width:860px){#cmp .in{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}#cmp p{margin-top:.8rem}#cmp .bars li{grid-template-columns:minmax(0,11rem) minmax(0,1fr) 4.5rem;font-size:1rem}#cmp .bar{background:#4a2618;height:22px}#cmp .bar i{background:#ffc933}#cmp b{font-size:1.3rem;font-family:"Sofia Sans Extra Condensed",Arial,sans-serif}
+.mini{position:sticky;bottom:0;display:flex;justify-content:center;align-items:center;min-height:56px;background:#2a1408;color:#fff;font-weight:800;text-decoration:none}@media(min-width:980px){.mini{display:none}}
+footer{padding-block:44px 52px;background:var(--pale)}footer .in{display:grid;gap:28px 56px}@media(min-width:800px){footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}}footer p,footer ul{margin-top:.7rem}footer ul{padding-left:1.1rem}
+@media(max-width:480px){.bars li{grid-template-columns:minmax(0,1fr) 4.2rem}.bars .bar{grid-column:1/-1;grid-row:2}#cmp .bars li{grid-template-columns:minmax(0,1fr) 4.5rem}}
+</style>
+<section id="cmp" class="band"><div class="in"><div><h2>Как е най-евтино да се стоплите с ток</h2><p id="hnote"></p><p>Климатикът дава около 2,5 пъти повече топлина, отколкото ток харчи. Акумулиращата печка се зарежда с по-евтиния нощен ток.</p></div><ul class="bars" id="heat"></ul></div></section>
+<footer class="band"><div class="in"><div><h2>Колко е точно</h2><p>Това е приблизителна сметка. Уредите и домовете са различни, а термостатът спира и пуска уреда. Затова за отоплителните уреди и фурната броим около 55–70% от мощността им.</p><p>Смятаме, че ако даден уред работи над 16 часа на ден, часовете над 16 са по нощната тарифа. Сушилнята, пералнята, съдомиялната и бойлера броим нощем само ако сте го отбелязали.</p><p id="prices"></p></div><div><h2>Източници</h2><ul id="src"></ul><p>Не събираме данни. Каквото въведете, остава на вашето устройство.</p></div></div></footer>
+<script src="rules.js"></script><script src="app.js"></script>
+</body></html>
