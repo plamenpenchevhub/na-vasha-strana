@@ -10,6 +10,7 @@ No server, account, tracking or outside request. This is not a state website.
 |---|---|
 | `index.html`, `site.js` | Home page: situations, tools, dates |
 | `polaga/` | **Полага ли ми се?** Benefits and tax relief checker |
+| `tok/` | **Колко ми гълта токът?** Electricity cost by appliance and the biggest savings. Prices, appliances and the maths are in `tok/rules.js`; update the prices each 1 July |
 | `bonove/` | **Бонове за детето.** Receipt keeper for the child development tax relief from 2027 |
 
 Each tool folder has its own README with sources, limits and what to check before relying on it.
@@ -22,7 +23,7 @@ Open http://localhost:8000.
 
 ## Tests
 
-    node --test polaga/tests/test.js bonove/tests/test.js
+    node --test polaga/tests/test.js bonove/tests/test.js tok/tests/test.js
 
 ## Add a tool
 
