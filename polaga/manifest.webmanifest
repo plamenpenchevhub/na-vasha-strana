@@ -1,0 +1,1 @@
+{"name": "Полага ли ми се?", "short_name": "Полага ли", "lang": "bg", "start_url": "./", "display": "standalone", "background_color": "#6d0b35", "theme_color": "#6d0b35", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}

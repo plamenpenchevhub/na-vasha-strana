@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<!--HOSTED-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<!--/HOSTED-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бонове за детето</title>
+<meta name="claude:search" content="Приложение на български за родители: събира бонове и фактури за здраве, образование, култура и спорт на децата, проверява какво липсва и смята данъчното облекчение по чл. 22ж ЗДДФЛ. Жълта страница с голям касов бон, списък с разходи и сваляне на архив. Receipt keeper and tax relief tracker for Bulgarian parents.">
+<style>
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18171b);--ink:light-dark(#1b1a20,#f3f1ea);--soft:light-dark(#5c5a66,#b3b0bb);--line:light-dark(#dcdbe0,#3a3842);--field:light-dark(#fff,#222127);--pen:light-dark(#1d3fd1,#9db0ff);--bad:light-dark(#b3261e,#ffb0a8);--sun:#ffd23f;--dark:#1b1a20;--paper:#fffefa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800}h2{font-size:clamp(25px,3vw,32px);line-height:1.1;font-weight:800}h3{font-size:19px;line-height:1.25}
+p{max-width:68ch}.small{font-size:15px;color:var(--soft)}a{color:var(--pen)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--line);border-radius:8px;background:var(--field);font-weight:650;cursor:pointer}
+button:hover{border-color:var(--ink)}button.main{background:var(--pen);border-color:var(--pen);color:light-dark(#fff,#14131a)}button.plain{border-color:transparent;background:none;text-decoration:underline;padding-inline:8px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+input:not([type=checkbox],[type=file]),select{width:100%;min-height:46px;font-size:17px;padding:8px 12px;border:1.5px solid light-dark(#8b8996,#77747f);border-radius:8px;background:var(--field)}
+input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--pen)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="calc">
+<nav style="background:#1b1a20;padding:.35rem max(5vw,16px)"><a href="../" style="color:#fff;display:inline-flex;align-items:center;min-height:44px;font-weight:700">Към „На ваша страна“</a></nav>
+<style>
+.calc #note,.calc #top,.calc #list,.calc #plan,.calc #more,body:not(.calc) #calc,body:not(.calc) #ask{display:none}
+#calc{background:var(--sun);color:var(--dark)}#calc :focus-visible{outline-color:var(--dark)}
+#calc .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);align-items:start}
+#calc .intro{grid-column:1/-1}#calc .intro p{margin-top:12px;font-size:18px}
+#qForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}#qForm .wide{grid-column:1/-1}
+#qForm input,#qForm select{background:#fff;color:var(--dark);border-color:var(--dark)}#qForm p{grid-column:1/-1;font-size:15px}
+#qPaper{background:var(--paper);color:var(--dark);padding:26px clamp(18px,3vw,32px) 30px;border-radius:4px;box-shadow:0 10px 0 #0000001f;font-variant-numeric:tabular-nums}
+#qPaper h2{font-size:20px}#qSum{display:block;font-size:clamp(56px,8vw,92px);line-height:1;font-weight:850;letter-spacing:-.03em;margin:8px 0 6px}#qSum small{font-size:.38em;letter-spacing:0;margin-right:.25em}
+#qWho{font-weight:750;font-size:19px;border-top:2px dashed #1b1a2066;margin-top:14px;padding-top:14px}#qWhy{margin-top:8px}
+#qPaper .row{margin-top:20px}#qPaper button{background:#fff;color:var(--dark);border-color:var(--dark)}#qPaper button.main{background:var(--dark);color:#fff}#qPaper button.plain{border-color:transparent;background:none}
+#ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(28px,6vw,80px);align-items:start}#ask h2+p{margin:12px 0 18px}
+#askText{margin:0;background:light-dark(#e9edff,#1f2440);border-radius:10px;padding:20px 22px}
+@media(max-width:700px){#calc .in,#ask .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="calc" class="band"><div class="in">
+  <div class="intro"><h1>Колко данък може да си спестите за децата</h1><p>От 1 януари 2027 г. разходите за здраве, образование, култура и спорт намаляват данъка на единия родител. Сменете числата с вашите.</p></div>
+  <form id="qForm" novalidate>
+    <label><span>Деца до 18 г.</span><select id="qKids"><option value="1">1</option><option value="2">2</option><option value="3">3 или повече</option></select></label>
+    <label><span>Кой ползва основното облекчение?</span><select id="qBasic"><option value="me">Аз</option><option value="other">Другият родител</option><option value="none">Никой</option></select></label>
+    <label><span>Моята брутна заплата, € на месец</span><input id="qMe" inputmode="decimal" autocomplete="off" placeholder="1500"></label>
+    <label><span>На другия родител, € на месец</span><input id="qOther" inputmode="decimal" autocomplete="off" placeholder="по желание"></label>
+    <label><span>Платени занимания и лекари, € на месец</span><input id="qSpend" inputmode="decimal" autocomplete="off" value="80"></label>
+    <label><span>Колко месеца в годината</span><select id="qMonths"></select></label>
+    <p>Основното облекчение за деца обикновено се ползва чрез работодателя. Заплатите не се изпращат никъде.</p>
+  </form>
+  <section id="qPaper" aria-live="polite"><h2>По-малко данък за годината</h2><strong id="qSum"></strong><p id="qWho"></p><p id="qWhy"></p>
+    <div class="row"><button id="qStart" class="main"></button><button id="qDemo" class="plain">Виж пример</button></div></section>
+</div></header>
+<section id="ask" class="band"><div class="in"><div><h2>Какво да поискате от клуба или школата</h2><p>Без документ с точните имена разходът може да не се признае. Изпратете това още преди първото плащане.</p><button id="askCopy">Копирай съобщението</button></div><blockquote id="askText">Здравейте, от 1 януари 2027 г. ще ползвам данъчното облекчение за детско развитие (чл. 22ж от ЗДДФЛ). Моля, при всяко плащане да ми издавате фактура или друг документ с номер, дата, вашите данни и ЕИК, описание на услугата, името на детето (________) и името на родителя, който плаща (________). Моля и за касов бон или друго доказателство за плащането. Ако услугата включва храна, нощувка или друго, нека частта за детето да е на отделен ред. Благодаря!</blockquote></div></section>
+<style>
+#note{background:var(--dark);color:#fff;padding:10px max(5vw,16px)}#note .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+#note button{background:var(--sun);border-color:var(--sun);color:var(--dark)}
+#top{background:var(--sun);color:var(--dark)}#top :focus-visible{outline-color:var(--dark)}
+#top .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+#top p{margin-top:14px;font-size:18px}#top .row{margin-top:24px}#top select{width:auto;background:#fff;color:var(--dark);border-color:var(--dark)}
+#top #toCalc{color:var(--dark)}#top button.main{background:var(--dark);border-color:var(--dark);color:#fff;font-size:19px;padding:12px 24px}
+#saved{display:block;font-size:clamp(64px,10vw,118px);line-height:.95;font-weight:850;letter-spacing:-.03em;margin-top:22px;font-variant-numeric:tabular-nums}
+#saved small{font-size:.36em;letter-spacing:0;margin-right:.25em}#savedNote{display:block;font-weight:600;margin-top:6px}#top #income{padding-inline:0;color:var(--dark)}
+#paper{filter:drop-shadow(0 10px 0 #0000001f);rotate:1.2deg}
+#paper>div{background:var(--paper);color:var(--dark);padding:26px clamp(16px,3vw,30px) 34px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px));font-variant-numeric:tabular-nums}
+#paper h2{font-size:21px;text-align:center;padding-bottom:12px;border-bottom:2px dashed #1b1a2066}
+#paper dl{margin:12px 0 0}#paper dl div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}#paper dd{margin:0;white-space:nowrap}#paper .tot{border-top:2px dashed #1b1a2066;margin-top:8px;padding-top:10px;font-weight:800;font-size:20px}
+#bar{height:14px;border:2px solid var(--dark);border-radius:8px;overflow:hidden;margin-top:14px}#bar i{display:block;height:100%;background:#1d3fd1}
+#paper small{display:block;margin-top:8px;font-size:15px}
+@media(max-width:640px){#top .in{grid-template-columns:minmax(0,1fr)}#paper{rotate:none}}
+</style>
+<div id="note" hidden><div class="in"><span id="noteText"></span><button id="noteBtn"></button></div></div>
+<header id="top" class="band"><div class="in">
+  <div>
+    <h1>Бонове за детето</h1>
+    <p>Снимайте документите за лекар, школа, уроци и спорт. Ще видите какво липсва и колко данък може да си върнете.</p>
+    <strong id="saved">0 €</strong><span id="savedNote"></span><button id="income" class="plain"></button>
+    <div class="row"><button id="add" class="main">Добави разход</button><label><span hidden>Година</span><select id="year" aria-label="Година"></select></label><button id="toCalc" class="plain">Бърза сметка</button></div>
+  </div>
+  <section id="paper" aria-label="Обобщение"><div><h2 id="pTitle"></h2><dl id="pLines"></dl><div id="bar"><i></i></div><small id="pCap"></small></div></section>
+</div></header>
+
+<style>
+#list .head{margin-bottom:18px}#list .head>.row{justify-content:space-between;margin-top:14px}
+#chips button{border-radius:99px;font-size:16px}#chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{max-width:270px}
+#items{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+#items>li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+#items .sum{font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}#items .sum span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+#items ul{margin:8px 0 0;padding-left:20px}#items .no{color:var(--bad)}
+#items .ok{color:var(--pen);font-weight:700;margin-top:6px}
+#items .act{display:flex;flex-direction:column;gap:6px}
+#due{background:light-dark(#fff3c4,#3a3213);border-radius:10px;padding:16px 20px;margin-bottom:22px}#due ul{list-style:none;margin:8px 0 0;padding:0}#due li{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:6px 0}
+#empty{padding:40px 0;border-top:2px solid var(--ink)}#empty ol{padding-left:22px;margin:12px 0 0}
+@media(max-width:640px){#items>li{grid-template-columns:minmax(0,1fr)}#items .act{flex-direction:row;flex-wrap:wrap}#q{max-width:none}}
+</style>
+<main id="list" class="band"><div class="in">
+  <section id="due" hidden><h3>Липсва плащане за месец</h3><ul id="dueList"></ul></section>
+  <div class="head"><h2>Разходи</h2><div class="row"><div id="chips" class="row" role="group" aria-label="Филтър"></div><input id="q" type="search" placeholder="Търсене" aria-label="Търсене в разходите"></div></div>
+  <ul id="items"></ul><div id="empty" hidden></div>
+</div></main>
+
+<style>
+#plan{background:light-dark(#e9edff,#1f2440)}#plan .head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:16px}#plan .head p{margin-top:6px}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 clamp(24px,4vw,56px)}
+#steps li{border-top:1px solid light-dark(#b9c3ee,#464d78);padding:12px 0}#steps label{display:flex;gap:12px;cursor:pointer}#steps b{display:block;font-size:18px;line-height:1.25}#steps label>span{display:block;font-weight:400;font-size:16px;margin:0}#steps i{font-style:normal;font-weight:700;color:var(--pen);font-size:15px}#steps .done b{text-decoration:line-through}#steps em{display:block;font-style:normal;font-weight:700;color:var(--bad)}
+</style>
+<section id="plan" class="band"><div class="in"><div class="head"><div><h2 id="planT"></h2><p class="small">Датите са напомняния. Сроковете и образецът се потвърждават от НАП всяка година.</p></div><button id="ics">Добави в календара</button></div><ol id="steps"></ol></div></section>
+
+<style>
+#more{border-top:1px solid var(--line)}#more .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,6vw,80px)}
+#kids{list-style:none;padding:0;margin:14px 0}#kids li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+#kidForm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:end}label>span{display:block;font-size:15px;font-weight:650;margin-bottom:3px}
+#more p{margin:10px 0 16px}
+@media(max-width:700px){#more .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:1000px){#kidForm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#kidForm button{grid-column:1/-1}}
+</style>
+<section id="more" class="band"><div class="in">
+  <div><h2>Деца</h2><ul id="kids"></ul>
+    <form id="kidForm"><label><span>Име</span><input id="kidName" maxlength="40" autocomplete="off" required></label><label><span>Година на раждане</span><select id="kidBorn"></select></label><button>Добави</button></form></div>
+  <div><h2>Документи и копие</h2>
+    <p>Архивът за годината съдържа опис в таблица и всички снимки, подредени по номер. Дайте го на счетоводител или го ползвайте за декларацията.</p>
+    <div class="row"><button id="zip" class="main">Свали архив за годината</button></div>
+    <p>Данните са само в този браузър. Ако го изчистите или смените телефона, ще ги загубите. Пазете резервно копие на сигурно място: то съдържа снимките и имената в четим вид.</p>
+    <div class="row"><button id="backup">Свали резервно копие</button><button id="restore">Възстанови от копие</button><button id="wipe" class="plain">Изтрий всичко</button></div><p id="lastBackup" class="small"></p>
+    <input id="restoreFile" type="file" accept=".json,application/json" hidden></div>
+</div></section>
+
+<style>
+#rules{background:light-dark(#f1f0f4,#222127)}#rules .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,6vw,80px);margin:22px 0}#rules ul{margin:8px 0 0;padding-left:20px}#rules li{margin:5px 0}
+@media(max-width:700px){#rules .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="rules" class="band"><div class="in"><h2>Какво признава облекчението</h2>
+  <div class="cols">
+    <div><h3>Нужни са две неща</h3><ul><li>Документ за стоката или услугата, в който пишат името на детето и на родителя, който плаща.</li><li>Доказателство за плащане: касов бон, разписка или банков документ.</li></ul></div>
+    <div><h3>До колко</h3><ul><li>Едно дете: до 2 000 € разходи, тоест до 200 € по-малко данък.</li><li>Две деца: до 4 000 € разходи, до 400 € данък.</li><li>Три и повече: до 6 000 € разходи, до 600 € данък.</li></ul></div>
+    <div><h3>Не се признават</h3><ul><li>Разходи, платени преди 1 януари 2027 г.</li><li>Суми, които някой друг е платил или възстановил.</li><li>Услуги от свързано лице или от доставчик извън ЕС и ЕИП.</li><li>Обща цена, в която частта за детето не е посочена отделно.</li></ul></div>
+    <div><h3>Кога се ползва</h3><ul><li>С годишната данъчна декларация, за първи път през 2028 г. за 2027 г.</li><li>Ползва го само единият родител. Той не бива да има просрочени задължения към държавата.</li><li>Първо се приспада основното облекчение за деца. Ако то вече покрива данъка ви, новото не носи повече.</li></ul></div>
+  </div>
+  <p class="small">Граждански проект, не е услуга на НАП и не дава данъчен съвет. Правилата са проверени на 17.12.2026 г. по публикации за приетия закон (ДВ, бр. 110 от 2026 г.). Според някои публикации имената не са нужни, когато документът е касов бон, а според други само касов бон не стига. Затова тук се изискват и двата документа. Проверете в НАП преди да подадете декларация.</p>
+  <p class="small" style="margin-top:8px">Източници: <a href="https://www.pravatami.bg/s/danni-oblekcheniya-za-deca-2027">Pravatami.bg</a>, <a href="https://accountingnews.bg/-1722.html">AccountingNews</a>, <a href="https://presstv.bg/from-the-country/danachnoto-oblekchenie-detsko-razvitie-sthe-se-polzva-ot-2028-g/">PressTV</a>, <a href="https://www.burgasinfo.com/news/view/5/156354">Burgasinfo</a>, <a href="https://town.bg/oblekchenieto-detsko-razvitie-realno-sthe-se-polzva-chak-ot-2028-g/">Town.bg</a>.</p>
+</div></section>
+
+<style>
+dialog{border:0;padding:0;width:min(680px,100%);max-width:100%;max-height:100dvh;margin:auto;background:var(--bg);color:var(--ink);border-radius:14px;overscroll-behavior:contain}dialog::backdrop{background:#000a}
+#form{padding:22px clamp(16px,4vw,32px) 0}#form h2{margin-bottom:16px}
+.slots,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two{margin-top:14px}.wide{grid-column:1/-1}
+.slot{border:2px dashed light-dark(#8b8996,#77747f);border-radius:10px;padding:14px}.slot h3{font-size:17px;margin-bottom:8px}.slot img{display:block;width:100%;height:120px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:8px}
+.slot .name{font-size:15px;margin-bottom:8px;overflow-wrap:anywhere}
+.ck{display:flex;gap:10px;padding:9px 0;cursor:pointer}.slot .ck{font-size:16px;padding-bottom:0}
+#read{margin-top:12px;font-weight:600;color:var(--pen)}#read:empty{display:none}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;font-size:18px}
+#foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:18px calc(-1*clamp(16px,4vw,32px)) 0;padding:12px clamp(16px,4vw,32px);display:flex;gap:10px;flex-wrap:wrap}
+#incForm{padding:24px clamp(16px,4vw,32px)}#incForm .ck{margin-top:8px}#incOut{font-weight:700;margin:12px 0}#incForm h2{margin-bottom:10px}#incFoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#incAmountL.wide,#othAmountL.wide{grid-column:1/-1}#othBox{border-top:1px solid var(--line);margin-top:10px;padding-top:14px}#basicL,#whoL{display:block;margin-top:14px}#whoL{margin-bottom:14px}#incBars{margin-top:16px}#incBars div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0;font-weight:650}#incBars i{display:block;height:18px;border-radius:4px;background:var(--pen);min-width:2px}#incBars span+span{justify-self:end}
+#err{color:var(--bad);font-weight:650;width:100%}#err:empty{display:none}
+#view{width:min(900px,100%)}#view img{display:block;max-width:100%;margin:auto}#view .row{padding:10px 14px;justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 18px;display:flex;gap:14px;align-items:center;z-index:9}#toast button{background:none;border-color:currentColor;min-height:40px}
+@media(max-width:560px){.slots{grid-template-columns:minmax(0,1fr)}.two{gap:12px}dialog{border-radius:0;height:100dvh}}
+</style>
+<dialog id="dlg" aria-labelledby="fTitle"><form id="form" novalidate>
+  <h2 id="fTitle">Нов разход</h2>
+  <div class="slots">
+    <div class="slot"><h3>Фактура или документ за услугата</h3><div id="docView"></div><button type="button" id="docBtn">Снимай или избери</button><input id="docFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+      <label class="ck"><input type="checkbox" id="docPaper">Имам го на хартия</label></div>
+    <div class="slot"><h3>Касов бон или платежно</h3><div id="payView"></div><button type="button" id="payBtn">Снимай или избери</button><input id="payFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+      <label class="ck"><input type="checkbox" id="payPaper">Имам го на хартия</label></div>
+  </div>
+  <p id="read" role="status"></p>
+  <div class="two">
+    <label><span>Дете</span><select id="kid"></select></label>
+    <label><span>Вид</span><select id="cat"></select></label>
+    <label><span>Сума за детето, €</span><input id="amount" inputmode="decimal" autocomplete="off" placeholder="80,00"></label>
+    <label><span>Платено на</span><input id="paid" type="date"></label>
+    <label class="wide"><span>Кой е издал документа</span><input id="seller" maxlength="80" autocomplete="off"></label>
+    <label class="wide"><span>За какво е</span><input id="what" maxlength="120" autocomplete="off" placeholder="Месечна такса плуване"></label>
+    <label><span>Номер на документа</span><input id="number" maxlength="30" autocomplete="off"></label>
+    <label><span>ЕИК на доставчика</span><input id="eik" inputmode="numeric" maxlength="13" autocomplete="off"></label>
+    <label class="ck wide"><input type="checkbox" id="monthly">Плащам го всеки месец, напомняй ми при пропуснат</label>
+    <label class="wide"><span>Дата на документа, ако е различна от плащането</span><input id="issued" type="date"></label>
+  </div>
+  <fieldset><legend>Проверка</legend>
+    <label class="ck"><input type="checkbox" id="childNamed">В документа пише името на детето</label>
+    <label class="ck" id="payerL"><input type="checkbox" id="payerNamed">Пише и името на родителя, който плаща</label>
+    <label><span>Включва ли и друго, например храна или нощувка?</span><select id="mixed"><option value="">Не, само за детето</option><option value="split">Да, но частта е посочена отделно и въведох само нея</option><option value="lump">Да, с обща цена</option></select></label>
+  </fieldset>
+  <fieldset><legend>Отбележете само ако е вярно</legend>
+    <label class="ck"><input type="checkbox" id="refunded">Друг е платил или възстановил сумата</label>
+    <label class="ck"><input type="checkbox" id="related">Доставчикът ми е роднина или свързано лице</label>
+    <label class="ck"><input type="checkbox" id="outside">Доставчикът е извън ЕС и ЕИП</label>
+  </fieldset>
+  <div id="foot"><span id="err" role="alert"></span><button class="main" id="save">Запази</button><button type="button" id="cancel">Отказ</button><button type="button" id="del" class="plain">Изтрий</button></div>
+</form></dialog>
+<dialog id="incDlg" aria-labelledby="iTitle"><form id="incForm" novalidate>
+  <h2 id="iTitle">Кой родител да ползва облекчението</h2>
+  <p>Облекчението намалява само данък, който наистина дължите, и се ползва само от единия родител. Въведете дохода си и сравнете. Данните остават само в този браузър.</p>
+  <div class="two">
+    <label class="wide"><span>Какво ще въведете</span><select id="incMode"><option value="salary">Брутна месечна заплата</option><option value="base">Годишна данъчна основа от декларацията</option></select></label>
+    <label id="incAmountL"><span>Сума, €</span><input id="incAmount" inputmode="decimal" autocomplete="off" placeholder="1500"></label>
+    <label id="incMonthsL"><span>Месеци с тази заплата</span><select id="incMonths"></select></label>
+  </div>
+  <label class="ck"><input type="checkbox" id="incTwo">Сравни с другия родител</label>
+  <div id="othBox" hidden><h3>Другият родител</h3><div class="two">
+    <label class="wide"><span>Какво ще въведете</span><select id="othMode"><option value="salary">Брутна месечна заплата</option><option value="base">Годишна данъчна основа от декларацията</option></select></label>
+    <label id="othAmountL"><span>Сума, €</span><input id="othAmount" inputmode="decimal" autocomplete="off" placeholder="1500"></label>
+    <label id="othMonthsL"><span>Месеци с тази заплата</span><select id="othMonths"></select></label>
+  </div></div>
+  <label id="basicL"><span>Кой ползва основното облекчение за деца?</span><select id="incBasic"><option value="me">Аз</option><option value="other">Другият родител</option><option value="none">Никой</option></select></label>
+  <div id="incBars" hidden></div>
+  <p id="incOut" role="status"></p>
+  <label id="whoL" hidden><span>Кой ще ползва новото облекчение?</span><select id="incWho"><option value="me">Аз</option><option value="other">Другият родител</option></select></label>
+  <p class="small">Приблизителна сметка за трудов договор. Не включва други облекчения, дете с увреждане и доход от друга дейност. За тях изберете годишната данъчна основа.</p>
+  <div id="incFoot"><button class="main" id="incSave">Запази</button><button type="button" id="incCancel">Отказ</button><button type="button" id="incClear" class="plain">Махни дохода</button></div>
+</form></dialog>
+<dialog id="view" aria-label="Снимка на документ"><div class="row"><button id="viewClose">Затвори</button><button id="viewSave">Свали</button></div><img id="viewImg" alt="Снимка на документа"></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Отмени</button></div>
+<script src="rules.js"></script><script src="parse.js"></script><script src="pack.js"></script><script src="app.js"></script>
+</body>
+</html>

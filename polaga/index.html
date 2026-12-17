@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="description" content="Безплатна проверка кои помощи и данъчни облекчения в България може да пропускате, колко са, до кога и къде се подават. Без регистрация и без ЕГН.">
+<meta property="og:title" content="Полага ли ми се?"><meta property="og:description" content="Безплатна проверка кои помощи и данъчни облекчения в България може да пропускате, колко са, до кога и къде се подават. Без регистрация и без ЕГН."><meta property="og:type" content="website"><meta property="og:locale" content="bg_BG">
+<meta name="theme-color" content="#6d0b35"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Полага ли ми се</title>
+<style>
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+/* Панелен блок в зимен здрач: всеки осветен прозорец е нещо, което може да ви се полага */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a14);--ink:light-dark(#2d0818,#fdeef1);--soft:light-dark(#6d4555,#d9b3bf);--rose:light-dark(#ad1140,#a01540);--pale:light-dark(#fdecef,#30121f);--card:light-dark(#fff,#3d1a29);--line:light-dark(#e6bcc8,#683a4b);--sun:#ffc933;--link:light-dark(#98103a,#ffa3ba);--field:light-dark(#fff,#150610);--night:light-dark(#4b1a3a,#12040c);--dark:light-dark(#7a3557,#4b1a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{font-size:112.5%}html.big{font-size:137.5%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "Sofia Sans",Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}.band{padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul{margin:0}h1,h2,.num{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Arial,sans-serif;font-weight:800}
+h2{font-size:2.2rem;line-height:1}h3{font-size:1.15rem;line-height:1.25;font-weight:700}a{color:var(--link)}.s{font-size:.86rem;color:var(--soft)}
+button,input,select{font:inherit;color:inherit}svg{display:block}.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{min-height:46px;padding:.4rem 1rem;border:2px solid var(--line);background:var(--card);color:var(--link);border-radius:10px;font-weight:700;cursor:pointer}
+button:hover{border-color:var(--link)}button.main{background:var(--rose);border-color:var(--rose);color:#fff}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+#paper{display:none}@page{margin:22mm}@media print{body>:not(#paper){display:none!important}body{background:#fff}#paper{display:block;margin:0;color:#000;font:12pt/1.6 "Sofia Sans",Arial,sans-serif;white-space:pre-wrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav style="background:#4b0724;padding:.35rem max(5vw,16px)"><a href="../" style="color:#fff;display:inline-flex;align-items:center;min-height:44px;font-weight:700">Към „На ваша страна“</a></nav>
+
+<style>
+header{position:relative;background:linear-gradient(#6d0b35,#b0143f 52%,#ee6a45);color:#fff;overflow:hidden}
+header .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.say{padding-top:34px}h1{font-size:clamp(3.4rem,11vw,6rem);line-height:.88;font-weight:900;text-wrap:balance}
+.say p{margin:1rem 0 1.2rem;font-size:1.12rem;max-width:27em}
+.say button{background:#0000;border-color:#fff;color:#fff}
+.far,.flakes{position:absolute;inset:0;width:100%;height:100%}.far{top:auto;height:46%}
+.block{width:min(100%,620px);margin:18px auto 0}
+@media(min-width:800px){header .in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:490px}.say{padding-block:56px 120px}.block{width:100%;align-self:end;margin:28px 0 0}}
+.snow{position:relative;height:38px;margin-top:-30px}.snow svg{width:100%;height:100%}
+</style>
+<header class="band">
+<svg class="far" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120L150 60 270 96 430 14 560 78 700 40 860 104 1010 52 1200 112V220H0z" fill="#8f1a45"/><path d="M0 168L210 118 400 160 620 110 850 164 1040 126 1200 160V220H0z" fill="#6d1038"/></svg>
+<svg class="flakes" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" fill="#fff" opacity=".7" aria-hidden="true"><circle cx="40" cy="31" r="1.2"/><circle cx="213" cy="128" r="1.7"/><circle cx="386" cy="225" r="2.2"/><circle cx="559" cy="322" r="1.2"/><circle cx="732" cy="419" r="1.7"/><circle cx="905" cy="46" r="2.2"/><circle cx="1078" cy="143" r="1.2"/><circle cx="51" cy="240" r="1.7"/><circle cx="224" cy="337" r="2.2"/><circle cx="397" cy="434" r="1.2"/><circle cx="570" cy="61" r="1.7"/><circle cx="743" cy="158" r="2.2"/><circle cx="916" cy="255" r="1.2"/><circle cx="1089" cy="352" r="1.7"/><circle cx="62" cy="449" r="2.2"/><circle cx="235" cy="76" r="1.2"/><circle cx="408" cy="173" r="1.7"/><circle cx="581" cy="270" r="2.2"/><circle cx="754" cy="367" r="1.2"/><circle cx="927" cy="464" r="1.7"/><circle cx="1100" cy="91" r="2.2"/><circle cx="73" cy="188" r="1.2"/><circle cx="246" cy="285" r="1.7"/><circle cx="419" cy="382" r="2.2"/><circle cx="592" cy="9" r="1.2"/><circle cx="765" cy="106" r="1.7"/><circle cx="938" cy="203" r="2.2"/><circle cx="1111" cy="300" r="1.2"/><circle cx="84" cy="397" r="1.7"/><circle cx="257" cy="24" r="2.2"/><circle cx="430" cy="121" r="1.2"/><circle cx="603" cy="218" r="1.7"/><circle cx="776" cy="315" r="2.2"/><circle cx="949" cy="412" r="1.2"/><circle cx="1122" cy="39" r="1.7"/><circle cx="95" cy="136" r="2.2"/><circle cx="268" cy="233" r="1.2"/><circle cx="441" cy="330" r="1.7"/><circle cx="614" cy="427" r="2.2"/><circle cx="787" cy="54" r="1.2"/><circle cx="960" cy="151" r="1.7"/><circle cx="1133" cy="248" r="2.2"/><circle cx="106" cy="345" r="1.2"/><circle cx="279" cy="442" r="1.7"/><circle cx="452" cy="69" r="2.2"/><circle cx="625" cy="166" r="1.2"/></svg>
+<div class="in"><div class="say"><h1>Полага ли ми се?</h1>
+<p>Отговорете за дома си и вижте кои помощи и облекчения може да пропускате, до кога са и къде се подават. Без регистрация, без ЕГН.</p>
+<button id="big" type="button" aria-pressed="false">По-едър текст</button></div>
+<svg class="block" viewBox="0 0 760 480" role="img" aria-label="Панелен блок през зимна вечер с осветени прозорци"><path d="M160 50h560v430H160z" fill="#f6c3ad"/><path d="M720 50l40 22v408h-40z" fill="#b5536a"/><path d="M306 50v430" stroke="#e09a8c" stroke-width="3"/><path d="M444 50v430" stroke="#e09a8c" stroke-width="3"/><path d="M582 50v430" stroke="#e09a8c" stroke-width="3"/><path d="M160 184h560" stroke="#e09a8c" stroke-width="3"/><path d="M160 306h560" stroke="#e09a8c" stroke-width="3"/><path d="M150 52q-2-16 22-15q60-12 150-4t190-2t180 4q36-2 72 35l-44-14z" fill="#fff"/><path d="M560 34v-34M540 10h40M546 20h28" stroke="#3a0a1f" stroke-width="4"/><path d="M250 34V8h34v26z" fill="#b5536a"/><path d="M246 9q20-10 42 0z" fill="#fff"/><rect x="185" y="79" width="102" height="86" fill="#fff" opacity=".85"/><rect x="190" y="84" width="92" height="76" fill="#ffc933"/><path d="M190 84h92v30q-46 14-92 0z" fill="#ffe08a"/><circle cx="258" cy="99" r="8" fill="#e9e3e6"/><path d="M234 164q0-24 24-24t24 24z" fill="#ad1140"/><circle cx="258" cy="122" r="15" fill="#f2b48c"/><path d="M241 123q-1-20 17-20t17 20q-8-11-17-11t-17 11z" fill="#e9e3e6"/><path d="M236 84v76" stroke="#fff" stroke-width="5"/><path d="M181 164h110v7h-110z" fill="#fff"/><path d="M181 171h110v4h-110z" fill="#a24a63"/><rect x="323" y="79" width="102" height="86" fill="#fff" opacity=".85"/><rect x="328" y="84" width="92" height="76" fill="#4b1a3a"/><path d="M342 160l34-76h16l-34 76z" fill="#7a3557"/><path d="M374 84v76" stroke="#fff" stroke-width="5"/><path d="M319 164h110v7h-110z" fill="#fff"/><path d="M319 171h110v4h-110z" fill="#a24a63"/><rect x="310" y="136" width="128" height="50" fill="#c8365a"/><path d="M388 136h50v50h-74z" fill="#a52449"/><path d="M306 137q0-11 12-10q30-6 60-1t56 0q10 0 8 11z" fill="#fff"/><rect x="461" y="79" width="102" height="86" fill="#fff" opacity=".85"/><rect x="466" y="84" width="92" height="76" fill="#ffc933"/><path d="M466 84h92v30q-46 14-92 0z" fill="#ffe08a"/><path d="M474 160q-3-26 10-30l-2-13 8 6h8l8-6-2 13q14 6 10 30z" fill="#3a0a1f"/><path d="M500 160q16-4 10-22" stroke="#3a0a1f" stroke-width="5" fill="none"/><path d="M512 84v76" stroke="#fff" stroke-width="5"/><path d="M457 164h110v7h-110z" fill="#fff"/><path d="M457 171h110v4h-110z" fill="#a24a63"/><rect x="599" y="79" width="102" height="86" fill="#fff" opacity=".85"/><rect x="604" y="84" width="92" height="76" fill="#ffc933"/><path d="M604 84h92v30q-46 14-92 0z" fill="#ffe08a"/><path d="M650 84v76" stroke="#fff" stroke-width="5"/><path d="M595 164h110v7h-110z" fill="#fff"/><path d="M595 171h110v4h-110z" fill="#a24a63"/><rect x="586" y="136" width="128" height="50" fill="#c8365a"/><path d="M664 136h50v50h-74z" fill="#a52449"/><path d="M582 137q0-11 12-10q30-6 60-1t56 0q10 0 8 11z" fill="#fff"/><rect x="185" y="201" width="102" height="86" fill="#fff" opacity=".85"/><rect x="190" y="206" width="92" height="76" fill="#4b1a3a"/><path d="M204 282l34-76h16l-34 76z" fill="#7a3557"/><path d="M236 206v76" stroke="#fff" stroke-width="5"/><path d="M181 286h110v7h-110z" fill="#fff"/><path d="M181 293h110v4h-110z" fill="#a24a63"/><rect x="172" y="258" width="128" height="50" fill="#c8365a"/><path d="M250 258h50v50h-74z" fill="#a52449"/><path d="M168 259q0-11 12-10q30-6 60-1t56 0q10 0 8 11z" fill="#fff"/><path d="M176 266h120" stroke="#fff" stroke-width="2"/><path d="M184 266h22v30h-22zM240 266h14v34h-14z" fill="#ffe08a"/><path d="M214 266h18v22h-18zM262 266h24v26h-24z" fill="#fff"/><rect x="323" y="201" width="102" height="86" fill="#fff" opacity=".85"/><rect x="328" y="206" width="92" height="76" fill="#ffc933"/><path d="M328 206h92v30q-46 14-92 0z" fill="#ffe08a"/><path d="M328 284q0-24 24-24t24 24z" fill="#7a1c5a"/><circle cx="352" cy="242" r="15" fill="#f2b48c"/><path d="M335 243q-1-20 17-20t17 20q-8-11-17-11t-17 11z" fill="#5a2a1a"/><path d="M374 296q0-24 24-24t24 24z" fill="#e2553f"/><circle cx="398" cy="254" r="15" fill="#f2b48c"/><path d="M381 255q-1-20 17-20t17 20q-8-11-17-11t-17 11z" fill="#8a3d1c"/><path d="M374 206v76" stroke="#fff" stroke-width="5"/><path d="M319 286h110v7h-110z" fill="#fff"/><path d="M319 293h110v4h-110z" fill="#a24a63"/><rect x="461" y="201" width="102" height="86" fill="#fff" opacity=".85"/><rect x="466" y="206" width="92" height="76" fill="#ffc933"/><path d="M466 206h92v30q-46 14-92 0z" fill="#ffe08a"/><path d="M512 276q0-24 24-24t24 24z" fill="#fff"/><circle cx="536" cy="234" r="15" fill="#f2b48c"/><path d="M519 235q-1-20 17-20t17 20q-8-11-17-11t-17 11z" fill="#3a0a1f"/><path d="M512 206v76" stroke="#fff" stroke-width="5"/><path d="M457 286h110v7h-110z" fill="#fff"/><path d="M457 293h110v4h-110z" fill="#a24a63"/><rect x="448" y="258" width="128" height="50" fill="#c8365a"/><path d="M526 258h50v50h-74z" fill="#a52449"/><path d="M444 259q0-11 12-10q30-6 60-1t56 0q10 0 8 11z" fill="#fff"/><rect x="599" y="201" width="102" height="86" fill="#fff" opacity=".85"/><rect x="604" y="206" width="92" height="76" fill="#4b1a3a"/><path d="M618 282l34-76h16l-34 76z" fill="#7a3557"/><path d="M650 206v76" stroke="#fff" stroke-width="5"/><path d="M595 286h110v7h-110z" fill="#fff"/><path d="M595 293h110v4h-110z" fill="#a24a63"/><rect x="185" y="323" width="102" height="86" fill="#fff" opacity=".85"/><rect x="190" y="328" width="92" height="76" fill="#ffc933"/><path d="M190 328h92v30q-46 14-92 0z" fill="#ffe08a"/><path d="M206 404v-14h22v14z" fill="#ad1140"/><path d="M217 390q-22-8-16-26 14 4 16 20 2-22 18-24 2 22-18 30" fill="#4a7d3a"/><path d="M236 328v76" stroke="#fff" stroke-width="5"/><path d="M181 408h110v7h-110z" fill="#fff"/><path d="M181 415h110v4h-110z" fill="#a24a63"/><rect x="323" y="323" width="102" height="86" fill="#fff" opacity=".85"/><rect x="328" y="328" width="92" height="76" fill="#4b1a3a"/><path d="M342 404l34-76h16l-34 76z" fill="#7a3557"/><path d="M374 328v76" stroke="#fff" stroke-width="5"/><path d="M319 408h110v7h-110z" fill="#fff"/><path d="M319 415h110v4h-110z" fill="#a24a63"/><rect x="461" y="323" width="102" height="86" fill="#fff" opacity=".85"/><rect x="466" y="328" width="92" height="76" fill="#4b1a3a"/><path d="M480 404l34-76h16l-34 76z" fill="#7a3557"/><path d="M512 328v76" stroke="#fff" stroke-width="5"/><path d="M457 408h110v7h-110z" fill="#fff"/><path d="M457 415h110v4h-110z" fill="#a24a63"/><rect x="448" y="380" width="128" height="50" fill="#c8365a"/><path d="M526 380h50v50h-74z" fill="#a52449"/><path d="M444 381q0-11 12-10q30-6 60-1t56 0q10 0 8 11z" fill="#fff"/><path d="M452 388h120" stroke="#fff" stroke-width="2"/><path d="M460 388h22v30h-22zM516 388h14v34h-14z" fill="#ffe08a"/><path d="M490 388h18v22h-18zM538 388h24v26h-24z" fill="#fff"/><rect x="599" y="323" width="102" height="86" fill="#fff" opacity=".85"/><rect x="604" y="328" width="92" height="76" fill="#ffc933"/><path d="M604 328h92v30q-46 14-92 0z" fill="#ffe08a"/><path d="M604 408q0-24 24-24t24 24z" fill="#4b1a3a"/><circle cx="628" cy="366" r="15" fill="#f2b48c"/><path d="M611 367q-1-20 17-20t17 20q-8-11-17-11t-17 11z" fill="#b9b0b5"/><path d="M650 328v76" stroke="#fff" stroke-width="5"/><path d="M595 408h110v7h-110z" fill="#fff"/><path d="M595 415h110v4h-110z" fill="#a24a63"/><path d="M20 480V262q0-22 24-22h16" fill="none" stroke="#3a0a1f" stroke-width="7"/><path d="M48 240h34l8 16H42z" fill="#3a0a1f"/><path d="M44 256h44l44 224H0z" fill="#ffe08a" opacity=".28"/></svg></div>
+</header>
+<div class="snow" aria-hidden="true"><svg viewBox="0 0 1200 38" preserveAspectRatio="none"><path d="M0 22Q160 0 340 14T700 12T1010 16T1200 8V38H0z" style="fill:var(--bg)"/></svg></div>
+
+<style>
+.when{padding-block:14px 40px}
+.dates{list-style:none;padding:0;margin-top:1.1rem;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:800px){.dates{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dates li{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;padding-bottom:.9rem}
+.dates .m{display:block;background:var(--dark);color:#fff;font-weight:700;padding:.3rem}
+.dates .num{display:block;font-size:4.4rem;line-height:1;padding-top:.5rem}
+.dates .t{display:block;padding:0 .7rem;line-height:1.35;font-size:.95rem}
+.dates .left{display:inline-block;margin:.1rem 0 .5rem;font-size:.86rem;font-weight:700;color:var(--soft)}
+.dates .hot{border-color:var(--rose)}.dates .hot .m{background:var(--rose)}.dates .hot .left{background:var(--sun);color:#2d0818;border-radius:5px;padding:0 .5rem}
+</style>
+<section class="when band"><div class="in"><h2>Дати, които не бива да изпускате</h2><ul class="dates" id="dates"></ul></div></section>
+
+<style>
+main{background:var(--pale);padding-block:40px 56px}
+main .in{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.ex{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.9rem 0 .9rem}
+.p{border:0;margin:0 0 14px;padding:1rem;background:var(--card);border-radius:14px}
+.p .top{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:.8rem;margin-bottom:.8rem}.p .top svg{width:58px;height:58px}
+.p .top button{min-height:44px;padding:.2rem .7rem}
+.g{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}.g label{display:flex;flex-direction:column;justify-content:space-between;gap:.25rem;font-weight:600;line-height:1.3}
+@media(max-width:400px){.g{grid-template-columns:minmax(0,1fr)}}.big .g{grid-template-columns:minmax(0,1fr)}
+input:not([type=checkbox]),select{width:100%;min-height:50px;padding:.4rem .7rem;border:2px solid var(--line);border-radius:9px;background:var(--field);font-weight:600}
+.eu{position:relative}.eu input{padding-right:2rem}.eu::after{content:"€";position:absolute;right:.8rem;top:0;line-height:50px;color:var(--soft);font-weight:700}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.4rem;font-weight:700;color:var(--link)}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:.5em;height:.5em;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.add{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.2rem}
+fieldset.q{border:0;margin:0 0 2.2rem;padding:0}.q legend{padding:0;font-size:1.35rem;font-weight:800;line-height:1.2}
+.tiles{display:grid;gap:10px;margin-top:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr))}
+.c{display:grid;grid-template-columns:34px minmax(0,1fr) 26px;gap:.7rem;align-items:center;padding:.7rem .8rem;background:var(--card);border:2px solid #0000;border-radius:12px;cursor:pointer;line-height:1.3}
+.c svg{width:34px;height:34px;color:var(--link)}.c input{width:26px;height:26px;margin:0;accent-color:var(--rose)}
+.c:hover{border-color:var(--line)}.c:has(:checked){border-color:var(--rose);font-weight:600}
+#blocks{display:block;background:var(--card);border-radius:14px;padding:.2rem .9rem}#blocks .c{grid-template-columns:minmax(0,1fr) 26px;padding:.7rem 0;border:0;border-radius:0;border-top:1px solid var(--line)}#blocks .c:first-child{border:0}
+#jump{position:sticky;bottom:10px;width:100%;margin-top:1.6rem;min-height:54px;box-shadow:0 0 0 4px var(--pale)}@media(min-width:980px){#jump{display:none}}
+</style>
+<main class="band"><div class="in">
+<form id="form">
+<h2>Кой живее в дома?</h2>
+<div class="ex"><span class="s">Пример:</span><button type="button" data-ex="0">Пенсионерка сама</button><button type="button" data-ex="1">Семейство с две деца</button><button type="button" data-ex="2">Изчисти</button></div>
+<p class="s" id="exnote" role="status" style="margin-bottom:.8rem"></p>
+<div id="people"></div>
+<div class="add"><button type="button" data-add="spouse">+ Съпруг(а)</button><button type="button" data-add="child">+ Дете</button><button type="button" data-add="other">+ Друг близък</button></div>
+<fieldset class="q"><legend>Какво важи за вас?</legend><div id="facts" class="tiles"></div></fieldset>
+<fieldset class="q" id="obs"><legend>Вярно ли е нещо от това?</legend><p class="s" style="margin:.3rem 0 .7rem">Тези неща могат да спрат помощта за отопление.</p><div id="blocks"></div></fieldset>
+<label for="bld" style="font-size:1.35rem;font-weight:800;line-height:1.2">Каква е сградата?</label>
+<select id="bld" style="margin-top:.7rem"><option value="400">Не е санирана или не знам</option><option value="135">Изцяло санирана</option><option value="90">Построена след 1 януари 2024 г.</option></select>
+<button type="button" class="main" id="jump">Виж резултата</button>
+</form>
+
+<style>
+#res{align-self:start;background:var(--card);border-radius:14px;overflow:hidden;scroll-margin-top:10px}
+@media(min-width:980px){#res{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}}
+.face{background:#f6c3ad;color:#2d0818;padding:1.1rem clamp(14px,3vw,24px) 1.3rem;border-top:12px solid #fff;box-shadow:inset 0 3px #e09a8c}
+.face p{margin:.35rem 0 1rem;font-weight:600}
+#wins{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:12px 10px}
+#wins>*{aspect-ratio:1.15;display:grid;place-items:center;border:4px solid #fff;border-bottom-width:8px;background:#4b1a3a;color:#f6c3ad;border-radius:2px;padding:0;min-height:0;transition:background .5s}
+#wins svg{width:30px;height:30px}#wins .yes{background:#ffc933;color:#2d0818}#wins .maybe{background:linear-gradient(#ffc933 0 50%,#b5536a 50%);color:#2d0818}
+#wins .maybe svg{background:#ffe9b0;border-radius:50%;padding:4px;width:36px;height:36px}
+.rest{padding:.2rem clamp(14px,3vw,24px) 1.5rem}
+.r{display:grid;grid-template-columns:50px minmax(0,1fr);gap:0 1rem;padding:1.4rem 0 .7rem;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+.r>.ic{width:50px;height:50px;border-radius:10px;display:grid;place-items:center;background:var(--sun);color:#2d0818}.r.maybe>.ic{background:var(--pale);color:var(--link)}
+.r>.ic svg{width:32px;height:32px}.tag{font-size:.86rem;font-weight:700;color:var(--link)}.maybe .tag{color:var(--soft)}
+.r .num{font-size:2.1rem;line-height:1.02;margin:.25rem 0 .5rem;color:var(--link)}
+.r .dl{display:inline-block;background:var(--pale);border-radius:7px;padding:.25rem .6rem;font-weight:700;font-size:.93rem;line-height:1.35;margin-bottom:.5rem}.r .dl.hot{background:var(--sun);color:#2d0818}
+.r ul,#nol{padding-left:1.1rem}.r li,#nol li{margin-bottom:.35rem}#no{padding-top:.6rem}
+#acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}#acts button{flex:1 1 13rem}
+#out{width:100%;min-height:15rem;margin-top:.9rem;padding:.8rem;font:inherit;font-size:.9rem;border:2px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+@media(max-width:480px){.r{grid-template-columns:minmax(0,1fr)}.r>.ic{margin-bottom:.5rem}}
+</style>
+<section id="res" aria-labelledby="rt">
+<div class="face"><h2 id="rt">Вашият резултат</h2><p id="sum" role="status"></p><div id="wins"></div></div>
+<div class="rest"><div id="cards"></div>
+<details id="no" hidden><summary>Вероятно не ви се полага</summary><ul id="nol"></ul></details>
+<div id="acts" hidden><button class="main" type="button" id="cs">Копирай резултата</button><button type="button" id="cl">Писмо до „Социално подпомагане“</button></div>
+<p class="s" id="msg" role="status" style="margin-top:.6rem"></p>
+<textarea id="out" hidden readonly aria-label="Текст за копиране"></textarea>
+<div class="ex"><button type="button" id="pr" hidden>Отпечатай</button><button type="button" id="sh" hidden>Изпрати</button></div></div>
+</section>
+</div></main>
+
+<style>
+footer{background:#6d0b35;color:#fff;padding-block:44px 52px}footer a{color:#fff}
+footer .in{display:grid;gap:34px 56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer p{margin-top:.8rem}footer ul{margin-top:.8rem;padding-left:1.1rem}footer li{margin-bottom:.35rem}
+</style>
+<footer class="band"><div class="in">
+<div><h2>Какво да знаете</h2>
+<p>Това е ориентир, а не решение. Решава дирекция „Социално подпомагане“ или НАП. Ако сте близо до границата, подайте заявление: отказът трябва да е писмен и може да се обжалва.</p>
+<p>Страницата не е на държавна институция. Въведеното не се изпраща никъде и изчезва, когато я затворите.</p>
+<p>Агенция за социално подпомагане: (02) 935 05 18. <a href="https://asp.government.bg/bg/kontakti/teritorialni-strukturi">Намерете вашата дирекция</a></p></div>
+<div><h2>Откъде са правилата</h2><p>Проверени на <span id="checked"></span></p><ul id="src"></ul></div>
+</div></footer>
+
+<pre id="paper"></pre>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body></html>
